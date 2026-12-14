@@ -64,8 +64,8 @@ The pipeline is container-only. Set a single engine flag:
 
 | `params.container_engine` | Container used |
 |---|---|
-| `singularity` (default) | cached SIF `AAFTF-main-ccd6c26.sif` (pulled from `ghcr.io/stajichlab/aaftf:main`, commit ccd6c26; pinned until a stable 0.7.0 release) |
-| `docker`                 | `docker://ghcr.io/stajichlab/aaftf:latest` |
+| `singularity` (default) | cached SIF `AAFTF-0.8.1.sif` (AAFTF v0.8.1, pulled from `ghcr.io/stajichlab/aaftf:0.8.1`) |
+| `docker`                 | `docker://ghcr.io/stajichlab/aaftf:0.8.1` |
 
 The AAFTF image carries its toolchain (`spades.py`, `megahit`, `bbduk.sh`, `fastp`, `minimap2`,
 `bwa`, `bowtie2`, `samtools`, `mosdepth`, `polypolish`, `pypolca`, `aaftf_polca.sh`, `sourmash` ...;
@@ -312,7 +312,7 @@ Runs after the contamination screens (FCS-GX, sourpurge) and before RMDUP. The e
 screens do not look for organelle sequence: `fcs_screen`/`vecscreen` find adaptors and vectors
 only, and FCS-GX reported no contigs for the MTK samples. Needs an AAFTF image with the depth MITO
 flag (AAFTF main commit 0904010 or later). `aaftf_sif` is pinned to
-`AAFTF-main-ccd6c26.sif` (AAFTF 0.7.0-beta.4-27+gccd6c26) until a stable 0.7.0 release.
+`AAFTF-0.8.1.sif` (AAFTF v0.8.1), which includes it.
 
 **Mitochondrion** (on by default, `--skip_mitochondrion true` bypasses):
 1. `AAFTF depth` maps the filtered reads to the assembly and flags candidate mitochondrial
@@ -398,7 +398,7 @@ Two kinds of reference data are needed. The pipeline checks for them when it sta
 seconds, printing the exact command to run, if something it needs is missing. It never downloads
 anything by itself.
 
-1. **AAFTF's contamination database (`contamdb`)**, about 5 MB. The pinned AAFTF (main `ccd6c26`) no longer
+1. **AAFTF's contamination database (`contamdb`)**, about 5 MB. The pinned AAFTF (v0.8.1) no longer
    reads the old `contamdb` text file; `FILTER` needs `contamdb.fa` and its BLAST files. Build it once per
    project, in the launch directory:
 
